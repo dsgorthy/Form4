@@ -33,8 +33,28 @@ schedule_storage:
 
 # Local concurrency caps so Dagster doesn't fan out beyond a healthy
 # saturation point on Studio (which also runs Form4, pyrrho, etc.).
+#
+# Gauntlet (~/gauntlet, its own code location) may hold ONE of the four slots.
+# On 2026-12-04 every Gauntlet run died on its first event and sat in STARTING;
+# three of them plus a zombie held all four slots, and ~58 Form4 runs queued
+# for about 70 minutes. Its jobs carry the tag project=gauntlet
+# (gauntlet/dagster_defs.py); a job without it would run outside this cap.
 run_coordinator:
   module: dagster.core.run_coordinator
   class: QueuedRunCoordinator
   config:
     max_concurrent_runs: 4
+    tag_concurrency_limits:
+      - key: project
+        value: gauntlet
+        limit: 1
+
+# The other half of 2026-12-04: a run that never gets past STARTING is marked
+# FAILED after 3 minutes, so a crashed run worker frees its slot instead of
+# holding it until someone notices. The default run launcher reports no worker
+# health and no runtime cap is set, so a STARTED run (a long form4_pipeline,
+# for one) is never touched by this.
+run_monitoring:
+  enabled: true
+  start_timeout_seconds: 180
+  poll_interval_seconds: 60
