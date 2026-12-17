@@ -47,6 +47,9 @@ STAMP="$(date +%Y%m%d_%H%M%S)"
 # if the run is interrupted.
 #
 #   form4            product + research data, almost none of it re-fetchable
+#   gauntlet         the strategy platform's paper record (~/gauntlet); its
+#                    promotion gates are judged on it, and the live quotes it
+#                    recorded cannot be fetched again. Added 2026-12-17, ~2.3 GB.
 #   pyrrho_data_dev  the dataplane: signal_observations / signal_definitions
 #   design_quiz_prod small but live
 #   dagster_runs     materialization history; losing it loses lineage, not data
@@ -57,7 +60,7 @@ STAMP="$(date +%Y%m%d_%H%M%S)"
 #
 # job_search_prod (Tailorly) was dropped 2026-11-03 when Tailorly was retired, with its
 # job_search copy. Final dumps: Areca array backups/retired-2026-11-03/tailorly on the Studio.
-DATABASES=("${@:-form4 pyrrho_data_dev design_quiz_prod dagster_runs}")
+DATABASES=("${@:-form4 gauntlet pyrrho_data_dev design_quiz_prod dagster_runs}")
 read -r -a DATABASES <<< "${DATABASES[*]}"
 
 mkdir -p "$BACKUP_ROOT"

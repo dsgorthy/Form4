@@ -256,9 +256,10 @@ exempt:
     reason: "Same: detects 'the strategies found nothing again', independently."
   - name: pg-backup
     reason: >
-      Nightly verified pg_dump of form4, pyrrho_data_dev, pyrrho_prod AND
-      dagster_runs, rsynced off-box. It backs up Dagster's own database. A
-      backup that depends on the thing it is protecting is not a backup.
+      Nightly verified pg_dump of form4, gauntlet, pyrrho_data_dev,
+      design_quiz_prod AND dagster_runs, rsynced off-box. It backs up Dagster's
+      own database. A backup that depends on the thing it is protecting is not
+      a backup.
   - name: pyrrho-desk
     reason: "A long-lived web server on :3031, not scheduled work."
   - name: position-rules-test

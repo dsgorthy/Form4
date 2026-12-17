@@ -25,6 +25,7 @@
     <string>/bin/bash</string>
     <string>/Users/derekg/trading-framework/scripts/backup_databases.sh</string>
     <string>form4</string>
+    <string>gauntlet</string>
     <string>pyrrho_data_dev</string>
     <string>design_quiz_prod</string>
     <string>dagster_runs</string>
